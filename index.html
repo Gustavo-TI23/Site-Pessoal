@@ -29,120 +29,7 @@
   <title>Seu Nome | Portfólio</title>
   <!-- EDITE: resumo que os buscadores podem exibir -->
   <meta name="description" content="Portfólio de Seu Nome: cursos, projetos e experiências.">
-
-  <style>
-    /* ===== 1. CORES =====
-       São "variáveis": mude o valor aqui e a cor muda no site inteiro. */
-    :root {
-      --cor-fundo: #f4f6f8;
-      --cor-cartao: #ffffff;
-      --cor-texto: #1f2933;
-      --cor-destaque: #1d4ed8;   /* EDITE: sua cor principal */
-      --cor-borda: #d9e2ec;
-    }
-
-    /* ===== 2. REGRAS GERAIS ===== */
-
-    /* Faz a largura dos elementos já incluir borda e espaçamento interno */
-    * { box-sizing: border-box; }
-
-    /* Rolagem suave ao clicar no menu */
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: system-ui, Arial, sans-serif;
-      line-height: 1.6;                 /* espaço entre as linhas */
-      background: var(--cor-fundo);
-      color: var(--cor-texto);
-      overflow-wrap: anywhere;          /* quebra links longos no celular */
-    }
-
-    a { color: var(--cor-destaque); }
-
-    /* ===== 3. TOPO E MENU ===== */
-    header {
-      background: var(--cor-destaque);
-      color: #ffffff;
-      text-align: center;
-      padding: 48px 16px 24px;          /* cima, laterais, baixo */
-    }
-    header h1 { margin: 0; font-size: 2.2rem; }
-
-    nav {
-      display: flex;                    /* coloca os links lado a lado */
-      flex-wrap: wrap;                  /* quebra a linha se não couber */
-      justify-content: center;
-      gap: 20px;
-      margin-top: 20px;
-    }
-    nav a { color: #ffffff; }
-
-    /* ===== 4. CONTEÚDO ===== */
-    main {
-      max-width: 900px;                 /* não deixa ficar largo demais */
-      margin: 0 auto;                   /* centraliza */
-      padding: 16px;
-    }
-
-    section {
-      background: var(--cor-cartao);
-      border: 1px solid var(--cor-borda);
-      border-radius: 12px;              /* cantos arredondados */
-      padding: 24px;
-      margin-bottom: 24px;
-    }
-    section h2 { margin-top: 0; color: var(--cor-destaque); }
-
-    /* Cada curso, repositório ou experiência é um "item" */
-    .item {
-      border-left: 4px solid var(--cor-destaque);
-      padding-left: 16px;
-      margin-bottom: 20px;
-    }
-    .item h3, .item p { margin: 0; }
-    .detalhe { font-size: 0.9rem; opacity: 0.75; }
-
-    /* ===== 5. FOTO E REDES SOCIAIS ===== */
-    #contato { text-align: center; }
-
-    .foto {
-      width: 180px;
-      height: 180px;                    /* largura = altura: vira um círculo */
-      border-radius: 50%;
-      border: 4px solid var(--cor-destaque);
-      object-fit: cover;                /* corta a foto sem esticar */
-      margin: 0 auto;
-      display: block;
-    }
-
-    /* Aparece somente se a foto não for encontrada */
-    .sem-foto {
-      display: none;                    /* começa escondido */
-      align-items: center;
-      justify-content: center;
-    }
-
-    .redes {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      padding: 0;
-      list-style: none;                 /* tira as bolinhas da lista */
-    }
-    .redes a {
-      display: block;
-      padding: 8px 18px;
-      border: 1px solid var(--cor-destaque);
-      border-radius: 20px;
-      text-decoration: none;
-    }
-    /* :hover = quando o mouse está em cima */
-    .redes a:hover { background: var(--cor-destaque); color: #ffffff; }
-
-    footer { text-align: center; padding: 16px; font-size: 0.9rem; }
-  </style>
+  <link rel="stylesheet" href="estilo.css">
 </head>
 
 <body>
@@ -239,7 +126,7 @@
       <!-- SUA FOTO: salve uma imagem com o nome foto.jpg
            na MESMA PASTA deste arquivo.
            alt = descrição lida por leitores de tela -->
-      <img id="minha-foto" class="foto" src="midias/foto-gustavo.jpeg" alt="Foto do Gustavo">
+      <img id="minha-foto" class="foto" src="" alt="Foto do Gustavo">
 
       <!-- Espaço reservado enquanto não existir a foto.jpg -->
       <div id="sem-foto" class="foto sem-foto">Sua foto</div>
