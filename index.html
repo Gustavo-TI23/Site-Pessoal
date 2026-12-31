@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  MEU SITE PESSOAL
+
+  COMO EDITAR
+  1. Abra este arquivo em um editor de código (ex.: VS Code).
+  2. Procure por "EDITE" (Ctrl+F) para achar o que você deve trocar.
+  3. Salve (Ctrl+S) e atualize o navegador (F5).
+
+  COMO O ARQUIVO É ORGANIZADO
+  <head>   -> configurações da página e o visual (CSS)
+  <body>   -> o conteúdo que aparece na tela (HTML)
+  <script> -> pequenos comportamentos (JavaScript), no final
+
+  Comentários em HTML são escritos assim:        < ! - - texto - - >  (sem espaços)
+  Comentários em CSS e JavaScript, assim:        /* texto */
+  O navegador ignora os comentários, mas quem abrir o código consegue lê-los.
+  =====================================================================
+-->
+<html lang="pt-BR">
+<head>
+  <!-- Permite acentos e cedilha -->
+  <meta charset="UTF-8">
+  <!-- Faz o site se ajustar à tela do celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- EDITE: texto que aparece na aba do navegador -->
+  <title>Seu Nome | Portfólio</title>
+  <!-- EDITE: resumo que os buscadores podem exibir -->
+  <meta name="description" content="Portfólio de Seu Nome: cursos, projetos e experiências.">
+
+  <style>
+    /* ===== 1. CORES =====
+       São "variáveis": mude o valor aqui e a cor muda no site inteiro. */
+    :root {
+      --cor-fundo: #f4f6f8;
+      --cor-cartao: #ffffff;
+      --cor-texto: #1f2933;
+      --cor-destaque: #1d4ed8;   /* EDITE: sua cor principal */
+      --cor-borda: #d9e2ec;
+    }
+
+    /* ===== 2. REGRAS GERAIS ===== */
+
+    /* Faz a largura dos elementos já incluir borda e espaçamento interno */
+    * { box-sizing: border-box; }
+
+    /* Rolagem suave ao clicar no menu */
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, Arial, sans-serif;
+      line-height: 1.6;                 /* espaço entre as linhas */
+      background: var(--cor-fundo);
+      color: var(--cor-texto);
+      overflow-wrap: anywhere;          /* quebra links longos no celular */
+    }
+
+    a { color: var(--cor-destaque); }
+
+    /* ===== 3. TOPO E MENU ===== */
+    header {
+      background: var(--cor-destaque);
+      color: #ffffff;
+      text-align: center;
+      padding: 48px 16px 24px;          /* cima, laterais, baixo */
+    }
+    header h1 { margin: 0; font-size: 2.2rem; }
+
+    nav {
+      display: flex;                    /* coloca os links lado a lado */
+      flex-wrap: wrap;                  /* quebra a linha se não couber */
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    nav a { color: #ffffff; }
+
+    /* ===== 4. CONTEÚDO ===== */
+    main {
+      max-width: 900px;                 /* não deixa ficar largo demais */
+      margin: 0 auto;                   /* centraliza */
+      padding: 16px;
+    }
+
+    section {
+      background: var(--cor-cartao);
+      border: 1px solid var(--cor-borda);
+      border-radius: 12px;              /* cantos arredondados */
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    section h2 { margin-top: 0; color: var(--cor-destaque); }
+
+    /* Cada curso, repositório ou experiência é um "item" */
+    .item {
+      border-left: 4px solid var(--cor-destaque);
+      padding-left: 16px;
+      margin-bottom: 20px;
+    }
+    .item h3, .item p { margin: 0; }
+    .detalhe { font-size: 0.9rem; opacity: 0.75; }
+
+    /* ===== 5. FOTO E REDES SOCIAIS ===== */
+    #contato { text-align: center; }
+
+    .foto {
+      width: 180px;
+      height: 180px;                    /* largura = altura: vira um círculo */
+      border-radius: 50%;
+      border: 4px solid var(--cor-destaque);
+      object-fit: cover;                /* corta a foto sem esticar */
+      margin: 0 auto;
+      display: block;
+    }
+
+    /* Aparece somente se a foto não for encontrada */
+    .sem-foto {
+      display: none;                    /* começa escondido */
+      align-items: center;
+      justify-content: center;
+    }
+
+    .redes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      padding: 0;
+      list-style: none;                 /* tira as bolinhas da lista */
+    }
+    .redes a {
+      display: block;
+      padding: 8px 18px;
+      border: 1px solid var(--cor-destaque);
+      border-radius: 20px;
+      text-decoration: none;
+    }
+    /* :hover = quando o mouse está em cima */
+    .redes a:hover { background: var(--cor-destaque); color: #ffffff; }
+
+    footer { text-align: center; padding: 16px; font-size: 0.9rem; }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= TOPO ================= -->
+  <header>
+    <h1>Seu Nome</h1>                          <!-- EDITE -->
+    <p>Sua profissão ou área de estudo</p>     <!-- EDITE -->
+
+    <!-- Menu: href="#cursos" leva até o elemento que tem id="cursos" -->
+    <nav>
+      <a href="#sobre">Informações</a>
+      <a href="#cursos">Cursos</a>
+      <a href="#repositorios">Repositórios</a>
+      <a href="#experiencias">Experiências</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ================= INFORMAÇÕES BÁSICAS ================= -->
+    <section id="sobre">
+      <h2>Informações básicas</h2>
+
+      <!-- EDITE: fale de você em 2 ou 3 frases -->
+      <p>Escreva aqui quem você é, suas especialidades e o que procura.</p>
+
+      <!-- <strong> deixa o texto em negrito -->
+      <!-- Por segurança, informe só cidade e estado, sem rua e número -->
+      <p><strong>Localização:</strong> Sua Cidade - UF</p>
+
+      <!-- EDITE nos DOIS lugares: no href (só números) e no texto visível.
+           55 = Brasil, depois o DDD e o número -->
+      <p><strong>Telefone:</strong> <a href="tel:+5500000000000">(00) 00000-0000</a></p>
+
+      <!-- EDITE nos dois lugares também -->
+      <p><strong>E-mail:</strong> <a href="mailto:seuemail@exemplo.com">seuemail@exemplo.com</a></p>
+
+      <!-- Para criar um novo campo, copie uma linha <p> e mude o conteúdo -->
+    </section>
+
+    <!-- ================= CURSOS ================= -->
+    <section id="cursos">
+      <h2>Cursos</h2>
+
+      <!-- PARA ADICIONAR UM CURSO: copie desde <div class="item">
+           até </div>, cole logo abaixo e troque os textos.
+           PARA REMOVER: apague o bloco inteiro. -->
+      <div class="item">
+        <h3>Nome do curso</h3>                              <!-- EDITE -->
+        <p class="detalhe">Instituição | 2025 | 40 horas</p> <!-- EDITE -->
+        <p>O que você aprendeu neste curso.</p>             <!-- EDITE -->
+      </div>
+
+      <div class="item">
+        <h3>Nome de outro curso</h3>
+        <p class="detalhe">Instituição | 2026 | 20 horas</p>
+        <p>O que você aprendeu neste curso.</p>
+      </div>
+    </section>
+
+    <!-- ================= REPOSITÓRIOS ================= -->
+    <section id="repositorios">
+      <h2>Repositórios</h2>
+
+      <!-- Funciona como os cursos: copie o bloco para adicionar outro -->
+      <div class="item">
+        <h3>Nome do projeto</h3>                            <!-- EDITE -->
+        <p class="detalhe">HTML, CSS, JavaScript</p>        <!-- EDITE -->
+        <p>O que o projeto faz.</p>                         <!-- EDITE -->
+        <!-- target="_blank" abre em outra aba;
+             rel="noopener noreferrer" é uma proteção para links externos -->
+        <a href="https://github.com/seu-usuario/seu-projeto" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIÊNCIAS ================= -->
+    <section id="experiencias">
+      <h2>Experiências</h2>
+
+      <!-- Coloque a experiência mais recente primeiro -->
+      <div class="item">
+        <h3>Cargo ou função</h3>                                  <!-- EDITE -->
+        <p class="detalhe">Empresa | jan/2025 até o momento</p>   <!-- EDITE -->
+        <p>Suas principais atividades e resultados.</p>           <!-- EDITE -->
+      </div>
+    </section>
+
+    <!-- ================= FOTO E REDES SOCIAIS ================= -->
+    <section id="contato">
+      <h2>Contato</h2>
+
+      <!-- SUA FOTO: salve uma imagem com o nome foto.jpg
+           na MESMA PASTA deste arquivo.
+           alt = descrição lida por leitores de tela -->
+      <img id="minha-foto" class="foto" src="foto.jpg" alt="Foto de Seu Nome">
+
+      <!-- Espaço reservado enquanto não existir a foto.jpg -->
+      <div id="sem-foto" class="foto sem-foto">Sua foto</div>
+
+      <!-- <ul> é uma lista e cada <li> é um item dela.
+           EDITE os endereços e apague as redes que você não usa -->
+      <ul class="redes">
+        <li><a href="https://www.linkedin.com/in/seu-usuario" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/seu-usuario" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.instagram.com/seu-usuario" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <!-- No WhatsApp use só números: 55 + DDD + telefone -->
+        <li><a href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <!-- O ano é preenchido pelo JavaScript abaixo. EDITE o nome -->
+    <p>&copy; <span id="ano"></span> Seu Nome</p>
+  </footer>
+
+  <script>
+    /* 1) Escreve o ano atual no rodapé */
+    document.getElementById("ano").textContent = new Date().getFullYear();
+
+    /* 2) Se a foto não carregar, mostra o espaço reservado */
+    const foto = document.getElementById("minha-foto");   // a imagem
+    const semFoto = document.getElementById("sem-foto");  // o substituto
+
+    function mostrarSubstituto() {
+      foto.style.display = "none";      // esconde a imagem quebrada
+      semFoto.style.display = "flex";   // mostra o círculo "Sua foto"
+    }
+
+    // Avisa caso o erro aconteça a partir de agora...
+    foto.addEventListener("error", mostrarSubstituto);
+
+    // ...e verifica caso o erro já tenha acontecido antes deste script rodar
+    if (foto.complete && foto.naturalWidth === 0) {
+      mostrarSubstituto();
+    }
+  </script>
+
+</body>
+</html>
